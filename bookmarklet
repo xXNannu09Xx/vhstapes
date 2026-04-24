@@ -1,0 +1,35 @@
+javascript:(function(){
+  /* 1. Swap all images to Nyan Cat */
+  document.querySelectorAll('img').forEach(img => {
+    img.src = 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWs5ZnVyZm5kbHl6cXV2azdkeGI2Z3dtZjBpY2ZoZXR6anZuNG8zbSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BSx6mzbW1ew7K/giphy.gif';
+  }); 
+
+  /* 2. Do the barrel roll */
+  document.body.style.transition = "transform 2s ease-in-out";
+  document.body.style.transform = "rotate(360deg)";
+
+  /* 3. Matrix / Hacker Vision Mode */
+  document.body.style.backgroundColor = 'black';
+  document.querySelectorAll('*').forEach(el => {
+    el.style.backgroundColor = 'black';
+    el.style.color = '#00FF00';
+    el.style.fontFamily = 'monospace';
+    el.style.borderColor = '#00FF00';
+  });
+
+  /* 4. Play Vaporwave music */
+  var audio = new Audio('https://dn720308.ca.archive.org/0/items/a-million-miles-away-pb6mlm/%E3%83%9E%E3%82%AF%E3%83%AD%E3%82%B9MACROSS%2082-99%20-%20A%20Million%20Miles%20Away%20-%2001%20Now%20And%20Forever.mp3');
+  audio.loop = true;
+  audio.play();
+
+  /* 5. Matrix Shader */
+  var overlay = document.createElement('div');
+  overlay.style = `
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    z-index: 2147483647; pointer-events: none;
+  `;
+  document.body.appendChild(overlay);
+})();
